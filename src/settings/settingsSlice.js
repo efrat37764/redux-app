@@ -9,7 +9,24 @@ const initialState = {
 const settingsSlice = createSlice({
     name: "settings",
     initialState,
-    reducers: {},
+    reducers: {
+        changeLanguage(state, action) {
+            state.language = state.language === "he" ? "en" : "he";
+        },
+        changeTheme(state, action) {
+            state.theme = state.theme === "light" ? "dark" : "light";
+        },
+        changeFontSize(state, action) {
+            state.fontSize = Math.min(30, Math.max(10, Number(action.payload)));
+        },
+        reset(state, action) {
+            state.language = initialState.language;
+            state.theme = initialState.theme;
+            state.fontSize = initialState.fontSize;
+        },
+    },
 });
+
+export const { changeLanguage, changeTheme, changeFontSize, reset } = settingsSlice.actions;
 
 export default settingsSlice.reducer;
