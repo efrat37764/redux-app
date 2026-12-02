@@ -1,6 +1,7 @@
 import { useSelector } from "react-redux";
 
 function Button({ englishText, hebrewText, onClick }) {
+    
     const { language, theme, fontSize } = useSelector((state) => state.settings);
     const isDark = theme === "dark";
 
